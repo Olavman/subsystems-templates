@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqpkonn7h13nx"]
+
+[ext_resource type="Texture2D" uid="uid://sv8v1ov63sgj" path="res://icon.svg" id="1_lb8jt"]
+[ext_resource type="Script" path="res://Subsystems/State machine/Scripts/Entity.cs" id="1_u7ltb"]
+
+[node name="Entity" type="Node2D"]
+script = ExtResource("1_u7ltb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_lb8jt")
+
+[node name="StateName" type="Label" parent="."]
+offset_left = -18.0
+offset_top = -99.0
+offset_right = 22.0
+offset_bottom = -76.0
+text = "Idleasdafasdasdaf"

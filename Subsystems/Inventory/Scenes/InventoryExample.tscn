@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://miw8vk5vn1sa"]
+
+[ext_resource type="Script" path="res://Subsystems/Inventory/Scripts/InventoryExample.cs" id="1_mraju"]
+[ext_resource type="PackedScene" uid="uid://ca55pnn1afnqo" path="res://Subsystems/Inventory/Scenes/inventoryUI.tscn" id="2_ucbye"]
+[ext_resource type="Script" path="res://Subsystems/Inventory/Scripts/Inventory/Data/InventoryController.cs" id="3_2qdje"]
+[ext_resource type="PackedScene" uid="uid://dhtj1mdmab6ek" path="res://Subsystems/Inventory/Scenes/cursor_inventory.tscn" id="4_5mqhx"]
+
+[node name="InventoryExample" type="Node" node_paths=PackedStringArray("_inventoryController")]
+script = ExtResource("1_mraju")
+_inventoryController = NodePath("InventoryController")
+
+[node name="InventoryUI" parent="." instance=ExtResource("2_ucbye")]
+offset_left = 304.0
+offset_top = -7.0
+offset_right = 304.0
+offset_bottom = -7.0
+
+[node name="InventoryUI2" parent="." instance=ExtResource("2_ucbye")]
+offset_left = -319.0
+offset_top = -1.0
+offset_right = -319.0
+offset_bottom = -1.0
+
+[node name="InventoryController" type="Node" parent="."]
+script = ExtResource("3_2qdje")
+_cursorInventoryUIScene = ExtResource("4_5mqhx")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 286.0
+offset_top = 19.0
+offset_right = 837.0
+offset_bottom = 103.0
+pivot_offset = Vector2(65, 119)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 61
+text = "Inventory Example"

@@ -1,0 +1,10 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgrdsi70cda7k"]
+
+[ext_resource type="Script" path="res://Subsystems/Game.cs" id="1_jkkm7"]
+[ext_resource type="PackedScene" uid="uid://cp8oye4f63qt0" path="res://Subsystems/State machine/Scenes/FSM Example.tscn" id="2_kur56"]
+[ext_resource type="PackedScene" uid="uid://miw8vk5vn1sa" path="res://Subsystems/Inventory/Scenes/InventoryExample.tscn" id="3_mwekv"]
+[ext_resource type="PackedScene" uid="uid://di2ok7nmt74aq" path="res://Subsystems/Eventbus/Scenes/event_bus_example.tscn" id="4_7621j"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_jkkm7")
+SceneArray = Array[PackedScene]([ExtResource("2_kur56"), ExtResource("3_mwekv"), ExtResource("4_7621j")])
