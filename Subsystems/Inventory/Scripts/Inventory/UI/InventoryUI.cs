@@ -8,7 +8,7 @@ public partial class InventoryUI : Control
 	[Signal] public delegate void QuickMoveRequestEventHandler(int slotIndex);
 	
 	private GridContainer _grid;
-	internal Inventory _inventory;
+	public Inventory Inventory {get; private set;}
 	private Inventory _otherInventory; 
 	public InventoryController InventoryController {get; set;} = null!;
 
@@ -19,10 +19,10 @@ public partial class InventoryUI : Control
 
 		// Create the actual inventory model
 		int slotCount = _grid.GetChildCount();
-		_inventory = new Inventory(slotCount);
+		Inventory = new Inventory(slotCount);
 
 		// Wire inventory change event to refresh UI
-		_inventory.Changed += OnInventoryChanged;
+		Inventory.Changed += OnInventoryChanged;
 
 		// Testing the EventBus
         EventBus.Subscribe<ItemPickedUpEvent>(OnItemPickedUp);
@@ -44,7 +44,7 @@ public partial class InventoryUI : Control
 		{
 			var slot = _grid.GetChild<InventorySlot>(i);
 			slot.SlotIndex = i;
-			slot.Inventory = _inventory;
+			slot.Inventory = Inventory;
 			slot.InventoryController = controller;
 
 			// Listen for quick move requests
@@ -67,7 +67,7 @@ public partial class InventoryUI : Control
 
     public void AddItem(IItem item, int amount)
 	{
-		_inventory.AddItem(item, amount);
+		Inventory.AddItem(item, amount);
 		GD.Print("Item added");
 		RefreshAllSlots();
 	}

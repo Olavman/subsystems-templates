@@ -97,12 +97,12 @@ public sealed class Inventory
 		slots = new ItemStack[size];
 	}
 
-	internal void ClearSlot(int index)
+	public void ClearSlot(int index)
 	{
 		slots[index] = null;
 	}
 
-	private void SetSlot(int index, IItem item, int amount)
+	public void SetSlot(int index, IItem item, int amount)
 	{
 		slots[index] = new ItemStack(item, amount);
 		// Clear slot if amount is zero or less
@@ -112,7 +112,7 @@ public sealed class Inventory
 		}
 	}
 
-	internal static void Swap(Inventory a, int indexA, Inventory b, int indexB)
+	public static void Swap(Inventory a, int indexA, Inventory b, int indexB)
 	{
 		var temp = a.slots[indexA];
 		a.slots[indexA] = b.slots[indexB];

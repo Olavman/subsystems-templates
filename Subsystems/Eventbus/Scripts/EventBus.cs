@@ -8,7 +8,7 @@ public static class EventBus
 	private static readonly Dictionary<Type, List<Delegate>> _listeners = new();
 
 	// Subcribe to an event type
-	public static void Subscribe <T>(Action<T> callback) where T : IEvent
+	public static void Subscribe <T>(Action<T> callback) //where T : IEvent
 	{
 		var type = typeof(T);
 
@@ -27,7 +27,7 @@ public static class EventBus
 
 	// Unsubscribe from an event type
 	// Nodes should unsibscribe in _ExitTree() to prevent ghost listeners
-	public static void Unsubscribe <T>(Action<T> callback) where T : IEvent
+	public static void Unsubscribe <T>(Action<T> callback) //where T : IEvent
 	{
 		var type = typeof (T);
 
@@ -46,7 +46,7 @@ public static class EventBus
 	}
 
 	// Publish an event
-	public static void Publish<T>(T evt) where T : IEvent
+	public static void Publish<T>(T message) //where T : IEvent
 	{
 		var type = typeof(T);
 
@@ -60,7 +60,7 @@ public static class EventBus
 
 		foreach (var callback in snapshot)
 		{
-			((Action<T>)callback).Invoke(evt);
+			((Action<T>)callback).Invoke(message);
 		}
 	}
 

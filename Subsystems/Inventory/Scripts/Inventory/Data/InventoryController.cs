@@ -76,7 +76,7 @@ public partial class InventoryController : Node
 		if (PlayerInventory == null || OtherInventory == null)
 			return;
 
-		QuickMove(OtherInventory._inventory, PlayerInventory._inventory, slotIndex
+		QuickMove(OtherInventory.Inventory, PlayerInventory.Inventory, slotIndex
 		);
 	}
 
@@ -85,8 +85,7 @@ public partial class InventoryController : Node
 		if (PlayerInventory == null || OtherInventory == null)
 		return;
 
-		QuickMove(PlayerInventory._inventory, OtherInventory._inventory, slotIndex
-		);
+		QuickMove(PlayerInventory.Inventory, OtherInventory.Inventory, slotIndex);
 	}
 
 	private void QuickMove(Inventory source, Inventory target, int slotIndex)
