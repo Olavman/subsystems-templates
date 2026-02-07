@@ -2,6 +2,13 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
+public enum InputAction
+{
+	Jump,
+	Confirm, Cancel,
+	MoveUp, MoveDown,
+    UIUp, UIDown, UILeft, UIRight,
+}
 
 public partial class InputMapper : Node
 {
@@ -17,20 +24,32 @@ public partial class InputMapper : Node
     {
         // Default bindings
         _bindings.Bind(Key.Space, InputAction.Jump);
+        _bindings.Bind(Key.Up, InputAction.MoveUp);
+        _bindings.Bind(Key.Down, InputAction.MoveDown);
         _bindings.Bind(Key.Enter, InputAction.Confirm);
         _bindings.Bind(Key.Escape, InputAction.Cancel);
+        _bindings.Bind(Key.Up, InputAction.UIUp);
+        _bindings.Bind(Key.Down, InputAction.UIDown);
+        _bindings.Bind(Key.Left, InputAction.UILeft);
+        _bindings.Bind(Key.Right, InputAction.UIRight);
 
         // Gameplay allowed actions
         _allowedActions[InputContext.Gameplay] = new()
         {
-            InputAction.Jump
+            InputAction.Jump,
+            InputAction.MoveUp,
+            InputAction.MoveDown,
         };
 
         // UI allowed actions
         _allowedActions[InputContext.UI] = new()
         {
             InputAction.Confirm,
-            InputAction.Cancel
+            InputAction.Cancel,
+            InputAction.UIUp,
+            InputAction.UIDown,
+            InputAction.UILeft,
+            InputAction.UIRight,
         };
     }
 

@@ -2,14 +2,6 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public enum InputAction
-{
-	Jump,
-	Confirm,
-	Cancel,
-	MoveUp,
-	MoveDown
-}
 
 public partial class InputBindings
 {

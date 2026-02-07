@@ -15,6 +15,10 @@ run/main_scene="res://Subsystems/game.tscn"
 config/features=PackedStringArray("4.3", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+UIManager="*res://Subsystems/UI Navigation/Scripts/UIManager.cs"
+
 [dotnet]
 
 project/assembly_name="Subsystems templates"
